@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Relational Database
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: security_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: SecurityPassword2026
+      POSTGRES_DB: anomaly_logs
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # AI Anomaly Detection Dashboard
+  ai_dashboard:
+    build: .
+    container_name: anomaly_dashboard_app
+    ports:
+      - "8501:8501"
+    depends_on:
+      - postgres_db  # Ensures the database boots up before the web app tries to connect
+
+volumes:
+  pgdata: 
